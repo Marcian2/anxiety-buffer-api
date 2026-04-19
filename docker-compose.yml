@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  # 1. The Database Service
+  mongodb:
+    image: mongo:latest
+    container_name: mongodb
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: your_secure_password
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  # 2. Your AI API Service
+  api:
+    build: .
+    container_name: anxiety_api
+    ports:
+      - "8000:8000"
+    depends_on:
+      - mongodb
+    env_file:
+      - .env
+
+volumes:
+  mongo_data:
